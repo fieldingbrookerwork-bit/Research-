@@ -66,6 +66,9 @@ Copy this into `reel.json` next to the film (relative paths are relative to the 
   Use it when he is small on the far side. The crop does not move, so pick a centre and a
   factor that keep him and the play inside it for the whole clip; `--grids` draws the zoom
   area as a green box. The spot must lie inside the zoom area. Above 1.5x the picture softens.
+- **look** (optional, top level): `{"sharpen": 0.7, "contrast": 1.04, "saturation": 1.12}` applies a
+  light sharpen and color lift to every clip, which helps zoomed and overcast film. Keep it
+  subtle; coaches distrust footage that looks processed.
 - **freeze** (optional, top level): seconds of spotlight freeze per clip, 0 to 5 (default 1.5).
   `"freeze": 1.0` saves half a second a clip in a short reel.
 - **max_seconds** (optional, top level): a hard cap on the whole reel, cards and freezes

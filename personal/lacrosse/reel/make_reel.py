@@ -75,7 +75,8 @@ VIDEO_ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "
              "-color_range", "tv", "-fps_mode", "cfr", "-r", str(FPS)]
 AUDIO_PCM = ["-c:a", "pcm_s16le", "-ar", str(SR), "-ac", "2"]
 
-TOP_KEYS = {"output", "title", "end", "clips", "fonts", "freeze", "max_seconds"}
+TOP_KEYS = {"output", "title", "end", "clips", "fonts", "freeze", "max_seconds", "look"}
+LOOK_KEYS = {"sharpen", "contrast", "saturation"}
 CARD_KEYS = {"lines", "photo", "seconds"}
 CLIP_KEYS = {"src", "start", "end", "spot", "note", "zoom"}
 SPOT_KEYS = {"x", "y", "r"}
@@ -312,6 +313,21 @@ def load_plan(spec_path):
         errors.append('"max_seconds" must be a positive number')
         max_seconds = None
 
+    look = None
+    if spec.get("look") is not None:
+        lk = spec["look"]
+        unknown(lk, LOOK_KEYS, "look")
+        try:
+            look = {"sharpen": float(lk.get("sharpen", 0)), "contrast": float(lk.get("contrast", 1)),
+                    "saturation": float(lk.get("saturation", 1))}
+        except (TypeError, ValueError, AttributeError):
+            errors.append('"look" must look like {"sharpen": 0.7, "contrast": 1.04, "saturation": 1.12}')
+            look = None
+        if look and not (0 <= look["sharpen"] <= 1.5 and 0.8 <= look["contrast"] <= 1.3
+                         and 0.7 <= look["saturation"] <= 1.5):
+            errors.append("look: sharpen 0-1.5, contrast 0.8-1.3, saturation 0.7-1.5")
+            look = None
+
     card("title", 5, "in")
     clips = spec.get("clips")
     if not isinstance(clips, list) or not clips:
@@ -413,7 +429,7 @@ def load_plan(spec_path):
         if info["hdr"]:
             warnings.append(f"{where}: HDR source; tone-mapping it to SDR")
         segments.append({"kind": "clip", "name": f"clip {i}", "src": src, "start": start,
-                         "end": end, "clip_frames": frames, "spot": spot, "zoom": zoom,
+                         "end": end, "clip_frames": frames, "spot": spot, "zoom": zoom, "look": look,
                          "note": note.strip() if note and note.strip() else None,
                          "freeze_frames": freeze_frames if spot else 0,
                          "frames": frames + (freeze_frames if spot else 0)})
@@ -576,6 +592,18 @@ def spot_mask(spot):
             f"scale=out_color_matrix=bt709:out_range=tv,format=yuva420p")
 
 
+def look_filters(seg):
+    lk = seg.get("look")
+    if not lk:
+        return []
+    out = []
+    if lk["sharpen"] > 0:
+        out.append(f"unsharp=5:5:{lk['sharpen']:.2f}:5:5:0")
+    if lk["contrast"] != 1 or lk["saturation"] != 1:
+        out.append(f"eq=contrast={lk['contrast']:.3f}:saturation={lk['saturation']:.3f}")
+    return out
+
+
 def clip_graph(seg, fonts, txtdir, key):
     info = probe(seg["src"])
     n, total = seg["clip_frames"], seg["frames"]
@@ -591,7 +619,7 @@ def clip_graph(seg, fonts, txtdir, key):
     # tpad: if the source ends a hair early, hold its last frame so every
     # segment has exactly the planned frame count (keeps the joins CFR).
     v = pre_v + [f"fps={FPS}:start_time=0", "tpad=stop=-1:stop_mode=clone", f"trim=end_frame={n}",
-                 *crop, f"scale={sw}:{sh}:flags=lanczos:out_color_matrix=bt709:out_range=tv", "setsar=1",
+                 *crop, f"scale={sw}:{sh}:flags=lanczos:out_color_matrix=bt709:out_range=tv", *look_filters(seg), "setsar=1",
                  f"pad={W}:{H}:{px}:{py}:color=black", "format=yuv420p"]
     if freeze:
         v.append(f"tpad=start={freeze}:start_mode=clone")
