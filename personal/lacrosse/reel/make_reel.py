@@ -75,10 +75,11 @@ VIDEO_ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "
              "-color_range", "tv", "-fps_mode", "cfr", "-r", str(FPS)]
 AUDIO_PCM = ["-c:a", "pcm_s16le", "-ar", str(SR), "-ac", "2"]
 
-TOP_KEYS = {"output", "title", "end", "clips", "fonts"}
+TOP_KEYS = {"output", "title", "end", "clips", "fonts", "freeze", "max_seconds"}
 CARD_KEYS = {"lines", "photo", "seconds"}
-CLIP_KEYS = {"src", "start", "end", "spot", "note"}
+CLIP_KEYS = {"src", "start", "end", "spot", "note", "zoom"}
 SPOT_KEYS = {"x", "y", "r"}
+ZOOM_KEYS = {"x", "y", "f"}
 
 
 class ReelError(Exception):
@@ -298,6 +299,19 @@ def load_plan(spec_path):
         segments.append({"kind": "card", "name": key, "lines": lines, "photo": photo,
                          "frames": max(1, int(round(seconds * FPS))), "fade": fade})
 
+    freeze_frames = FREEZE_FRAMES
+    if spec.get("freeze") is not None:
+        fz = spec["freeze"]
+        if isinstance(fz, bool) or not isinstance(fz, (int, float)) or not 0 <= fz <= 5:
+            errors.append('"freeze" must be a number of seconds from 0 to 5')
+        else:
+            freeze_frames = int(round(fz * FPS))
+    max_seconds = spec.get("max_seconds")
+    if max_seconds is not None and (isinstance(max_seconds, bool)
+                                    or not isinstance(max_seconds, (int, float)) or max_seconds <= 0):
+        errors.append('"max_seconds" must be a positive number')
+        max_seconds = None
+
     card("title", 5, "in")
     clips = spec.get("clips")
     if not isinstance(clips, list) or not clips:
@@ -344,6 +358,26 @@ def load_plan(spec_path):
         if frames < 1:
             errors.append(f"{where}: shorter than one frame")
             continue
+        zoom, minfo = None, info
+        if c.get("zoom") is not None:
+            z = c["zoom"]
+            unknown(z, ZOOM_KEYS, f"{where} zoom")
+            try:
+                zx, zy, zf = float(z["x"]), float(z["y"]), float(z.get("f", 1.0))
+            except (TypeError, KeyError, ValueError):
+                errors.append(f'{where}: zoom must look like {{"x": 960, "y": 560, "f": 1.4}}')
+                continue
+            if not 1.0 <= zf <= 3.0:
+                errors.append(f"{where}: zoom f must be between 1 and 3")
+                continue
+            if not (0 <= zx < info["w"] and 0 <= zy < info["h"]):
+                errors.append(f"{where}: zoom centre ({zx:g}, {zy:g}) is outside the source frame")
+                continue
+            cw, ch = even(info["w"] / zf), even(info["h"] / zf)
+            left = int(round(min(max(zx - cw / 2, 0), info["w"] - cw)))
+            top = int(round(min(max(zy - ch / 2, 0), info["h"] - ch)))
+            zoom = {"x": zx, "y": zy, "f": zf, "left": left, "top": top, "cw": cw, "ch": ch}
+            minfo = dict(info, w=cw, h=ch)
         spot = None
         if c.get("spot") is not None:
             s = c["spot"]
@@ -361,7 +395,16 @@ def load_plan(spec_path):
             if not 10 <= r <= 400:
                 errors.append(f"{where}: spot r must be between 10 and 400 output pixels")
                 continue
-            ox, oy = map_spot(info, x, y)
+            if zoom and not (zoom["left"] <= x < zoom["left"] + zoom["cw"]
+                             and zoom["top"] <= y < zoom["top"] + zoom["ch"]):
+                errors.append(f"{where}: spot ({x:g}, {y:g}) is outside the zoomed area "
+                              f"(x {zoom['left']}-{zoom['left'] + zoom['cw']}, "
+                              f"y {zoom['top']}-{zoom['top'] + zoom['ch']})")
+                continue
+            if zoom:
+                ox, oy = map_spot(minfo, x - zoom["left"], y - zoom["top"])
+            else:
+                ox, oy = map_spot(info, x, y)
             spot = {"x": x, "y": y, "r": r, "ox": round(ox, 2), "oy": round(oy, 2)}
         note = c.get("note")
         if note is not None and not isinstance(note, str):
@@ -370,10 +413,16 @@ def load_plan(spec_path):
         if info["hdr"]:
             warnings.append(f"{where}: HDR source; tone-mapping it to SDR")
         segments.append({"kind": "clip", "name": f"clip {i}", "src": src, "start": start,
-                         "end": end, "clip_frames": frames, "spot": spot,
+                         "end": end, "clip_frames": frames, "spot": spot, "zoom": zoom,
                          "note": note.strip() if note and note.strip() else None,
-                         "frames": frames + (FREEZE_FRAMES if spot else 0)})
+                         "freeze_frames": freeze_frames if spot else 0,
+                         "frames": frames + (freeze_frames if spot else 0)})
     card("end", 4, "out")
+    if max_seconds is not None:
+        total = sum(sg["frames"] for sg in segments) / FPS
+        if total > max_seconds + 1e-6:
+            errors.append(f"the reel would run {total:.1f} s, over max_seconds {max_seconds:g} "
+                          f"(trim clips, drop one, or shorten the cards or the freeze)")
 
     for kind in ("bold", "regular"):
         if fonts[kind] is None and not custom.get(kind):
@@ -531,12 +580,18 @@ def clip_graph(seg, fonts, txtdir, key):
     info = probe(seg["src"])
     n, total = seg["clip_frames"], seg["frames"]
     args, pre_v, pre_a = source_chain(info, seg["start"])
-    sw, sh, px, py = geometry(info)
-    freeze = FREEZE_FRAMES if seg["spot"] else 0
+    zoom = seg.get("zoom")
+    crop = []
+    if zoom:
+        crop = [f"crop={zoom['cw']}:{zoom['ch']}:{zoom['left']}:{zoom['top']}"]
+        sw, sh, px, py = geometry(dict(info, w=zoom["cw"], h=zoom["ch"]))
+    else:
+        sw, sh, px, py = geometry(info)
+    freeze = seg["freeze_frames"] if seg["spot"] else 0
     # tpad: if the source ends a hair early, hold its last frame so every
     # segment has exactly the planned frame count (keeps the joins CFR).
     v = pre_v + [f"fps={FPS}:start_time=0", "tpad=stop=-1:stop_mode=clone", f"trim=end_frame={n}",
-                 f"scale={sw}:{sh}:out_color_matrix=bt709:out_range=tv", "setsar=1",
+                 *crop, f"scale={sw}:{sh}:flags=lanczos:out_color_matrix=bt709:out_range=tv", "setsar=1",
                  f"pad={W}:{H}:{px}:{py}:color=black", "format=yuv420p"]
     if freeze:
         v.append(f"tpad=start={freeze}:start_mode=clone")
@@ -609,6 +664,9 @@ def describe(seg):
     if seg["spot"]:
         s = seg["spot"]
         bits.append(f"spot ({s['x']:g},{s['y']:g})->({s['ox']:.0f},{s['oy']:.0f})")
+    if seg.get("zoom"):
+        z = seg["zoom"]
+        bits.append(f"zoom {z['f']:g}x at x {z['left']}-{z['left'] + z['cw']}, y {z['top']}-{z['top'] + z['ch']}")
     if seg["note"]:
         bits.append(f"note: {seg['note']}")
     return f"{seg['name']}: " + ", ".join(bits)
@@ -682,8 +740,8 @@ def build(spec_path, fresh):
     if abs(duration - expected) > 0.2 or frames != total:
         print(f"warning: output differs from the plan ({frames} frames vs {total} planned)")
         return 1
-    if not 120 <= expected <= 180:
-        print("note: recruiting reels work best at 2 to 3 minutes")
+    if expected > 180:
+        print("note: this reel runs over 3 minutes; most coaches stop watching well before that")
     print(f"Segment cache: {work} (safe to delete)")
     return 0
 
@@ -710,6 +768,9 @@ def grids(spec_path):
         for y in range(100, info["h"], 100):
             vf.append(f"drawtext={font}:text={y}:fontsize={fs}:fontcolor=yellow:"
                       f"box=1:boxcolor=black@0.6:boxborderw=2:x=3:y={y + 3}")
+        if seg.get("zoom"):
+            z = seg["zoom"]
+            vf.append(f"drawbox=x={z['left']}:y={z['top']}:w={z['cw']}:h={z['ch']}:color=lime:t=4")
         if seg["spot"]:
             x, y = int(seg["spot"]["x"]), int(seg["spot"]["y"])
             vf += [f"drawbox=x={x - 30}:y={y - 1}:w=61:h=3:color=cyan:t=fill",

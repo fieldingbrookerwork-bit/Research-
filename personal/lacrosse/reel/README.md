@@ -61,6 +61,16 @@ Copy this into `reel.json` next to the film (relative paths are relative to the 
   everything outside a circle and draws a yellow ring around him. The clip then plays
   normally. Add `"r": 100` to the spot for a bigger ring (the default is 70 pixels).
 - **note** (optional): a small caption at lower left during the freeze and the first 2 s.
+- **zoom** (optional): `{"x": 960, "y": 560, "f": 1.4}` crops the clip to 1/f of the frame,
+  centred on x,y in source pixels (pushed inward at the edges), and scales it back to 1080p.
+  Use it when he is small on the far side. The crop does not move, so pick a centre and a
+  factor that keep him and the play inside it for the whole clip; `--grids` draws the zoom
+  area as a green box. The spot must lie inside the zoom area. Above 1.5x the picture softens.
+- **freeze** (optional, top level): seconds of spotlight freeze per clip, 0 to 5 (default 1.5).
+  `"freeze": 1.0` saves half a second a clip in a short reel.
+- **max_seconds** (optional, top level): a hard cap on the whole reel, cards and freezes
+  included. A spec that would run longer is rejected before anything is encoded, with the
+  planned length, so `"max_seconds": 120` guarantees a reel of 2 minutes or less.
 
 ## 3. Build
 
