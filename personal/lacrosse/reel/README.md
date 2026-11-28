@@ -69,6 +69,8 @@ Copy this into `reel.json` next to the film (relative paths are relative to the 
 - **look** (optional, top level): `{"sharpen": 0.7, "contrast": 1.04, "saturation": 1.12}` applies a
   light sharpen and color lift to every clip, which helps zoomed and overcast film. Keep it
   subtle; coaches distrust footage that looks processed.
+- **mute** (optional, top level): `true` replaces the game audio with silence. Coaches mostly
+  watch muted, and crowd audio can carry things you do not want in a recruiting video.
 - **freeze** (optional, top level): seconds of spotlight freeze per clip, 0 to 5 (default 1.5).
   `"freeze": 1.0` saves half a second a clip in a short reel.
 - **max_seconds** (optional, top level): a hard cap on the whole reel, cards and freezes

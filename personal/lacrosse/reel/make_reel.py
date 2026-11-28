@@ -75,7 +75,7 @@ VIDEO_ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "
              "-color_range", "tv", "-fps_mode", "cfr", "-r", str(FPS)]
 AUDIO_PCM = ["-c:a", "pcm_s16le", "-ar", str(SR), "-ac", "2"]
 
-TOP_KEYS = {"output", "title", "end", "clips", "fonts", "freeze", "max_seconds", "look"}
+TOP_KEYS = {"output", "title", "end", "clips", "fonts", "freeze", "max_seconds", "look", "mute"}
 LOOK_KEYS = {"sharpen", "contrast", "saturation"}
 CARD_KEYS = {"lines", "photo", "seconds"}
 CLIP_KEYS = {"src", "start", "end", "spot", "note", "zoom"}
@@ -328,6 +328,11 @@ def load_plan(spec_path):
             errors.append("look: sharpen 0-1.5, contrast 0.8-1.3, saturation 0.7-1.5")
             look = None
 
+    mute = spec.get("mute", False)
+    if not isinstance(mute, bool):
+        errors.append('"mute" must be true or false')
+        mute = False
+
     card("title", 5, "in")
     clips = spec.get("clips")
     if not isinstance(clips, list) or not clips:
@@ -429,7 +434,7 @@ def load_plan(spec_path):
         if info["hdr"]:
             warnings.append(f"{where}: HDR source; tone-mapping it to SDR")
         segments.append({"kind": "clip", "name": f"clip {i}", "src": src, "start": start,
-                         "end": end, "clip_frames": frames, "spot": spot, "zoom": zoom, "look": look,
+                         "end": end, "clip_frames": frames, "spot": spot, "zoom": zoom, "look": look, "mute": mute,
                          "note": note.strip() if note and note.strip() else None,
                          "freeze_frames": freeze_frames if spot else 0,
                          "frames": frames + (freeze_frames if spot else 0)})
@@ -638,7 +643,7 @@ def clip_graph(seg, fonts, txtdir, key):
         last = "v2"
     g.append(f"[{last}]null[v]")
     clip_samples, total_samples = n * SPF, total * SPF
-    if info["aindex"] is not None:
+    if info["aindex"] is not None and not seg.get("mute"):
         a = pre_a + [f"aresample={SR}:async=1:first_pts=0",
                      "aformat=sample_fmts=s16:channel_layouts=stereo",
                      f"atrim=end_sample={clip_samples}", f"apad=whole_len={clip_samples}",
