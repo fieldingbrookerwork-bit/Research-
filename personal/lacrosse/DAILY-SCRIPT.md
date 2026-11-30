@@ -36,7 +36,8 @@ Playing hurt in front of college coaches costs more than missing one showcase.
    before the Fri 4 Dec block. Don't stand with the weight sunk into the affected hip or sit with
    that leg crossed over the other.
 4. No pain relievers before sessions or tests; they hide the signal used to progress.
-5. The other rehab already in the emails continues daily.
+5. The other rehab in the emails drops to maintenance from 1 Dec (the doctor checked it on 30
+   Nov): three days a week, Tue, Thu and Sat, as the emails list it.
 
 **Every day, morning and before any session:** bridge hold 5 x 30 s, heel dig hold 5 x 30 s on
 the affected side, side lying abduction hold 5 x 30 s on the affected side.
