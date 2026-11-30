@@ -19,9 +19,11 @@ any day.
 **Clearance reported 30 Nov 2026: a medical doctor examined him and cleared exercise. This
 section overrides LOWER BODY ON HOLD for lower body work from Tue 1 Dec to Sun 13 Dec.** The
 doctor's instruction: build the hip abductors on the affected side. That work runs through every
-block below, affected side first with one extra set. If the visit did not cover running or the
-event, the first jog (Sat 5 Dec) and the go or no go still need the doctor's OK. Any program the
-doctor or a physical therapist gives replaces this one. Health details stay out of this repo.
+block below, affected side first with one extra set. The doctor set no limits on running,
+cutting or playing and gave no other program, so the tests below are the only gates. A block's
+test may be taken early; passing it starts the next block the next day, which leaves room to
+retake a failed test before Wed 9 Dec. Any program a physical therapist gives later replaces
+this one. Health details stay out of this repo.
 
 **Target:** IMLCA Winter Players Summit, Sat 12 to Sun 13 Dec (confirm dates with the team). This
 squeezes 6 to 12 weeks of return to loading into 12 days, so every block ends with a test. A
@@ -82,7 +84,7 @@ A "no" means IMLCA is out and the doctor's plan rules.
 6. Approach and breakdown at game speed, 3 each side.
 7. 10 single leg hops on each leg.
 8. Single leg squat to a bench, 8 on the affected leg: knee over the toes, hips level, no lean.
-Pass = pain no higher than 2/10, back to normal Thursday morning, and the doctor's OK.
+Pass = pain no higher than 2/10 and back to normal Thursday morning.
 - **Pass:** Thu one practice at full speed. Fri light: SPEED WARM-UP, 3 build-ups, FRIDAY
   ACTIVATION. Sat and Sun play, with the game day routine used on 21 and 22 Nov.
 - **No go:** skip IMLCA, continue with the FULL PROGRAM, and send college coaches the highlight
@@ -107,7 +109,7 @@ test passes.
    single leg DB RDL 3 x 8 each side; Nordic builds to 3 x 6; team deadlift and squat return from
    the week 10 ramp once DB RDL 3 x 8 is pain free. Next: RDL and Nordic pain free, straight leg
    raise pain free, strength within 10% side to side.
-4. Phase 4, doctor's OK: walk 20 min, jog 10 min, build-ups 60/70/80%, A and B skips, build-ups
+4. Phase 4: walk 20 min, jog 10 min, build-ups 60/70/80%, A and B skips, build-ups
    90%, sprints 95-100%, shuffles and drop steps, lacrosse drills, full practice, games. Each
    step only after the last caused no pain and a normal next morning.
 Back to play: full speed sprints and cuts pain free, strength within 10% side to side, a full
