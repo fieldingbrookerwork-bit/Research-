@@ -14,6 +14,141 @@ any day.
 
 ---
 
+## RETURN TO LOADING: IMLCA SCHEDULE (added 30 Nov 2026)
+
+**Once a medical doctor has examined him and cleared exercise, this section overrides LOWER BODY
+ON HOLD for lower body work from Tue 1 Dec to Sun 13 Dec.** Until the family reports that
+clearance, LOWER BODY ON HOLD stands, and each email opens with one line: "Doctor's clearance not
+reported yet: LOWER BODY ON HOLD rules today; the block below starts the day after clearance."
+Any program the doctor or a physical therapist gives replaces this one. Health details stay out
+of this repo.
+
+**Target:** IMLCA Winter Players Summit, Sat 12 to Sun 13 Dec (confirm dates with the team). This
+squeezes 6 to 12 weeks of return to loading into 12 days, so every block ends with a test. A
+failed test means he skips the event and moves on at test pace instead (FULL PROGRAM below).
+Playing hurt in front of college coaches costs more than missing one showcase.
+
+**Rules for every session**
+1. Pain up to 3/10 during an exercise is fine. Sharp or above 3/10: stop that exercise and go
+   back a step.
+2. Next morning check: pain, stiffness or sitting tolerance worse = back a step for 2 to 3 days.
+3. No stretching the affected side. No long sitting without breaks. No deep squats or lunges
+   before the Fri 4 Dec block.
+4. No pain relievers before sessions or tests; they hide the signal used to progress.
+5. The other rehab already in the emails continues daily.
+
+**Every day, morning and before any session:** bridge hold 5 x 30 s, heel dig hold 5 x 30 s on
+the affected side.
+
+**Mon 30 Nov:** doctor visit. Ask: "Can he play 12 Dec, and what does he need to show by 9 Dec?"
+A "no" means IMLCA is out and the doctor's plan rules.
+
+**Tue 1 to Thu 3 Dec: build strength**
+- Tue and Thu: single leg bridge 3 x 10 each side; hip thrust 3 x 10, bodyweight first, +10 to
+  20 lb each session while 3/10 or less with 2-3 reps left; lying leg curl 3 x 10, 3 s lowering;
+  banded side walks 2 x 15 each way.
+- Wed: brisk walk 20 to 30 min, plus the upper body team lift.
+- **Test Thu 3 Dec:** single leg bridge 3 x 15 each side pain free; one leg curl on the affected
+  side within 10% of the other (LEG CURL TEST below); sitting 30 min fine.
+
+**Fri 4 to Sun 6 Dec: longer positions and jogging**
+- Fri and Sun: DB RDL 3 x 8, start above the knee and go deeper only if the next morning is fine;
+  step up 3 x 8 each leg; split squat 3 x 8 each leg; band assisted Nordic 2 x 5.
+- Sat: jog 10 min, pogos 2 x 10, A skip and B skip 2 x 20 yd each, build-ups 4 x 40 yd at
+  60/70/80%. Then the Saturday upper body block.
+- **Test Sun 6 Dec:** RDL and Nordic pain free during and the next morning; straight leg raise
+  pain free; build-ups at 80% pain free; 10 single leg hops on each leg pain free.
+
+**Mon 7 and Tue 8 Dec: speed**
+- Mon: build-ups 4 x 40 yd at 90%; sprints 4 x 20 yd at 95%, rest 2 min; shuffle into drop step
+  3 each way; approach and breakdown at speed 4 each side. Upper body team lift at night.
+- Tue: RDL 3 x 6 heavier, Nordic 3 x 5, single leg bridge 3 x 15. Club practice: drills only, no
+  live play.
+
+**Wed 9 Dec: GO OR NO GO.** After the SPEED WARM-UP, no pain relievers:
+1. Single leg bridge 15 each side, pain free and equal.
+2. Bodyweight split squat 8 each leg.
+3. Straight leg raise: no pain, no shake.
+4. Three 20 yd sprints at 100%.
+5. Shuffle into drop step, 3 each way at full speed.
+6. Approach and breakdown at game speed, 3 each side.
+7. 10 single leg hops on each leg.
+Pass = pain no higher than 2/10, back to normal Thursday morning, and the doctor's OK.
+- **Pass:** Thu one practice at full speed. Fri light: SPEED WARM-UP, 3 build-ups, FRIDAY
+  ACTIVATION. Sat and Sun play, with the game day routine used on 21 and 22 Nov.
+- **No go:** skip IMLCA, continue with the FULL PROGRAM, and send college coaches the highlight
+  reel with a note naming the next event he will attend.
+
+**Lifts and food in this window.** Team lifts and the Saturday block stay upper body only, as in
+LOWER BODY ON HOLD, through Sun 13 Dec. Team deadlift and squat return after IMLCA, once DB RDL
+3 x 8 is pain free, from the week 10 ramp (deadlift 250, squat 210). FOOD: the LOWER BODY ON HOLD
+line until the first jog; from the day running starts, the BUILD BLOCK line (4,200 cal).
+
+**Emails in this window.** Morning: that day's items with doses, the test in full on test days
+with "send the results", and a one line HOW TO cue the first time an exercise appears. Afternoon:
+that day's items as a bare numbered list.
+
+**FULL PROGRAM (if a test fails, or after IMLCA).** Criteria, not dates. Each phase ends when its
+test passes.
+1. Phase 1, daily, 10 min: bridge hold 5 x 30 s, heel dig hold 5 x 30 s, side lying leg raise
+   3 x 15 each side, dead bug 3 x 8 each side. Next: all at 3/10 or less for 3 days in a row and
+   sitting 30 min better than before.
+2. Phase 2, 3 days a week: the Tue/Thu block above. Next: the Thu 3 Dec test.
+3. Phase 3, 3 days a week: the Fri/Sun block above plus 45 degree back extension 3 x 10 and
+   single leg DB RDL 3 x 8 each side; Nordic builds to 3 x 6; team deadlift and squat return from
+   the week 10 ramp once DB RDL 3 x 8 is pain free. Next: RDL and Nordic pain free, straight leg
+   raise pain free, strength within 10% side to side.
+4. Phase 4, doctor's OK: walk 20 min, jog 10 min, build-ups 60/70/80%, A and B skips, build-ups
+   90%, sprints 95-100%, shuffles and drop steps, lacrosse drills, full practice, games. Each
+   step only after the last caused no pain and a normal next morning.
+Back to play: full speed sprints and cuts pain free, strength within 10% side to side, a full
+practice with no symptoms the next day. A physical therapist checks form and measures side to
+side strength every 1 to 2 weeks.
+
+**HOW TO (one line cues for the emails)**
+- Bridge hold: on the back, knees at 90 degrees, heels push, glutes squeeze, shoulders to knees
+  in a line, ribs down.
+- Heel dig hold: on the back, knee at 90 degrees, dig the heel down and pull it toward the butt
+  at half effort, hips stay down.
+- Single leg bridge: hug the other knee to the chest, push through the heel, hips level, 1 s
+  squeeze, 2-3 s down.
+- Hip thrust: shoulder blades on a bench edge, weight on a padded hip, drive through the heels to
+  flat from knees to shoulders, chin tucked, no back arch.
+- Lying leg curl: face down, knees just past the pad, roller above the heels, hips pressed down,
+  1 s up, 3 s down. No machine: sliding leg curls from a bridge.
+- LEG CURL TEST: one leg at a time, a weight the stronger leg lifts 8 times with 2 reps left; the
+  affected leg passes at the same weight or no more than 10% less for 8.
+- Banded side walks: band above the knees, quarter squat, 6-12 in steps, knees never cave.
+- DB RDL: knees soft and fixed, hips back like shutting a car door, back flat, bells slide down
+  the legs, stand by driving the hips forward.
+- Step up: whole foot on a 16-18 in box, push through that heel, back foot only balances, step
+  down slowly.
+- Split squat: long stride, back heel up, back knee straight down, chest tall, push through the
+  front heel.
+- Band assisted Nordic: kneel, partner holds the ankles, heavy band from high in front looped
+  under the arms, straight line knees to head, lower over 3-5 s, catch in a push-up, pull back
+  with the hamstrings, never bend at the hips.
+- SPEED WARM-UP (replaces the usual warm-up in this window): jog 3 min, two leg bridges 2 x 10,
+  side lying leg raises 10 each side, A march 2 x 15 yd, pogos 2 x 10, build-ups 3 x 40 yd at
+  60/70/80%. No hamstring stretches.
+- Pogos: quick small bounces on the balls of the feet, knees nearly straight, ankles stiff.
+- A skip: knee to hip height, toes up, opposite arm drives, push the other foot down under the
+  hips, stay tall.
+- B skip: A skip, then extend the lifted leg and paw it down and back under the body.
+- Build-ups: jog into a smooth speed-up over 40 yd, target speed in the last 10-15 yd, slow down
+  gradually. 60% easy, 80% fast and relaxed, 90% fast but not all out.
+- Sprints: standing staggered start, hard for 20 yd, slow down over 10-15 yd, never stop short.
+- Shuffle into drop step: stance, shuffle 3 steps without crossing, swing the trail foot back,
+  hips turn 45 degrees, run 5 yd.
+- Approach and breakdown: sprint at a cone from 10-15 yd, chop the last 3-5 yd, sink into stance,
+  stick out, a stick's length away; half from each side.
+- FRIDAY ACTIVATION: two leg bridge 2 x 10, single leg bridge hold 3 x 10 s each side, banded
+  side walks 2 x 10 each way, heel digs 3 x 10 s each side.
+- Straight leg raise (test): on the back, both legs straight, lift one straight leg slowly as
+  high as it goes once, then the other; pass = no pain, no shake, similar height. Never held.
+- Single leg hops (test): 10 small hops in place, soft landing on the ball of the foot, knee
+  slightly bent over the toes, no wobble.
+
 ## LOWER BODY ON HOLD (added 15 Nov 2026)
 
 **This section overrides everything below, including the BUILD BLOCK.** Reported 15 Nov: a lower
