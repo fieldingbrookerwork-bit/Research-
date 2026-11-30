@@ -16,12 +16,12 @@ any day.
 
 ## RETURN TO LOADING: IMLCA SCHEDULE (added 30 Nov 2026)
 
-**Once a medical doctor has examined him and cleared exercise, this section overrides LOWER BODY
-ON HOLD for lower body work from Tue 1 Dec to Sun 13 Dec.** Until the family reports that
-clearance, LOWER BODY ON HOLD stands, and each email opens with one line: "Doctor's clearance not
-reported yet: LOWER BODY ON HOLD rules today; the block below starts the day after clearance."
-Any program the doctor or a physical therapist gives replaces this one. Health details stay out
-of this repo.
+**Clearance reported 30 Nov 2026: a medical doctor examined him and cleared exercise. This
+section overrides LOWER BODY ON HOLD for lower body work from Tue 1 Dec to Sun 13 Dec.** The
+doctor's instruction: build the hip abductors on the affected side. That work runs through every
+block below, affected side first with one extra set. If the visit did not cover running or the
+event, the first jog (Sat 5 Dec) and the go or no go still need the doctor's OK. Any program the
+doctor or a physical therapist gives replaces this one. Health details stay out of this repo.
 
 **Target:** IMLCA Winter Players Summit, Sat 12 to Sun 13 Dec (confirm dates with the team). This
 squeezes 6 to 12 weeks of return to loading into 12 days, so every block ends with a test. A
@@ -33,12 +33,13 @@ Playing hurt in front of college coaches costs more than missing one showcase.
    back a step.
 2. Next morning check: pain, stiffness or sitting tolerance worse = back a step for 2 to 3 days.
 3. No stretching the affected side. No long sitting without breaks. No deep squats or lunges
-   before the Fri 4 Dec block.
+   before the Fri 4 Dec block. Don't stand with the weight sunk into the affected hip or sit with
+   that leg crossed over the other.
 4. No pain relievers before sessions or tests; they hide the signal used to progress.
 5. The other rehab already in the emails continues daily.
 
 **Every day, morning and before any session:** bridge hold 5 x 30 s, heel dig hold 5 x 30 s on
-the affected side.
+the affected side, side lying abduction hold 5 x 30 s on the affected side.
 
 **Mon 30 Nov:** doctor visit. Ask: "Can he play 12 Dec, and what does he need to show by 9 Dec?"
 A "no" means IMLCA is out and the doctor's plan rules.
@@ -46,24 +47,30 @@ A "no" means IMLCA is out and the doctor's plan rules.
 **Tue 1 to Thu 3 Dec: build strength**
 - Tue and Thu: single leg bridge 3 x 10 each side; hip thrust 3 x 10, bodyweight first, +10 to
   20 lb each session while 3/10 or less with 2-3 reps left; lying leg curl 3 x 10, 3 s lowering;
-  banded side walks 2 x 15 each way.
+  banded side walks 2 x 15 each way; side lying hip abduction 3 x 15 each side (4 sets on the
+  affected side); hip hike 3 x 12 each side; side plank with top leg lift 3 x 8 each side.
 - Wed: brisk walk 20 to 30 min, plus the upper body team lift.
 - **Test Thu 3 Dec:** single leg bridge 3 x 15 each side pain free; one leg curl on the affected
-  side within 10% of the other (LEG CURL TEST below); sitting 30 min fine.
+  side within 10% of the other (LEG CURL TEST below); side lying hip abduction 15 on the affected
+  side with the same control as the other; SINGLE LEG STANCE TEST passed on the affected leg;
+  sitting 30 min fine.
 
 **Fri 4 to Sun 6 Dec: longer positions and jogging**
 - Fri and Sun: DB RDL 3 x 8, start above the knee and go deeper only if the next morning is fine;
-  step up 3 x 8 each leg; split squat 3 x 8 each leg; band assisted Nordic 2 x 5.
+  step up 3 x 8 each leg; split squat 3 x 8 each leg; band assisted Nordic 2 x 5; lateral step
+  down 3 x 8 each leg; side lying hip abduction 3 x 12 each side with a 2.5 to 5 lb ankle weight
+  (4 sets on the affected side); side plank with top leg lift 3 x 10 each side.
 - Sat: jog 10 min, pogos 2 x 10, A skip and B skip 2 x 20 yd each, build-ups 4 x 40 yd at
   60/70/80%. Then the Saturday upper body block.
 - **Test Sun 6 Dec:** RDL and Nordic pain free during and the next morning; straight leg raise
-  pain free; build-ups at 80% pain free; 10 single leg hops on each leg pain free.
+  pain free; build-ups at 80% pain free; 10 single leg hops on each leg pain free; lateral step
+  down 8 on the affected leg with the knee over the toes and the hips level.
 
 **Mon 7 and Tue 8 Dec: speed**
 - Mon: build-ups 4 x 40 yd at 90%; sprints 4 x 20 yd at 95%, rest 2 min; shuffle into drop step
   3 each way; approach and breakdown at speed 4 each side. Upper body team lift at night.
-- Tue: RDL 3 x 6 heavier, Nordic 3 x 5, single leg bridge 3 x 15. Club practice: drills only, no
-  live play.
+- Tue: RDL 3 x 6 heavier, Nordic 3 x 5, single leg bridge 3 x 15, lateral step down 3 x 8 each
+  leg, side plank with top leg lift 3 x 10 each side. Club practice: drills only, no live play.
 
 **Wed 9 Dec: GO OR NO GO.** After the SPEED WARM-UP, no pain relievers:
 1. Single leg bridge 15 each side, pain free and equal.
@@ -73,6 +80,7 @@ A "no" means IMLCA is out and the doctor's plan rules.
 5. Shuffle into drop step, 3 each way at full speed.
 6. Approach and breakdown at game speed, 3 each side.
 7. 10 single leg hops on each leg.
+8. Single leg squat to a bench, 8 on the affected leg: knee over the toes, hips level, no lean.
 Pass = pain no higher than 2/10, back to normal Thursday morning, and the doctor's OK.
 - **Pass:** Thu one practice at full speed. Fri light: SPEED WARM-UP, 3 build-ups, FRIDAY
   ACTIVATION. Sat and Sun play, with the game day routine used on 21 and 22 Nov.
@@ -90,8 +98,8 @@ that day's items as a bare numbered list.
 
 **FULL PROGRAM (if a test fails, or after IMLCA).** Criteria, not dates. Each phase ends when its
 test passes.
-1. Phase 1, daily, 10 min: bridge hold 5 x 30 s, heel dig hold 5 x 30 s, side lying leg raise
-   3 x 15 each side, dead bug 3 x 8 each side. Next: all at 3/10 or less for 3 days in a row and
+1. Phase 1, daily, 10 min: bridge hold 5 x 30 s, heel dig hold 5 x 30 s, side lying abduction
+   hold 5 x 30 s, side lying hip abduction 3 x 15 each side, dead bug 3 x 8 each side. Next: all at 3/10 or less for 3 days in a row and
    sitting 30 min better than before.
 2. Phase 2, 3 days a week: the Tue/Thu block above. Next: the Thu 3 Dec test.
 3. Phase 3, 3 days a week: the Fri/Sun block above plus 45 degree back extension 3 x 10 and
@@ -148,8 +156,26 @@ side strength every 1 to 2 weeks.
   high as it goes once, then the other; pass = no pain, no shake, similar height. Never held.
 - Single leg hops (test): 10 small hops in place, soft landing on the ball of the foot, knee
   slightly bent over the toes, no wobble.
+- Side lying abduction hold: lie on the other side, bottom knee bent, top leg straight and
+  slightly behind the body, toes forward or slightly down, lift a few inches and hold; hips
+  stacked, no rolling back.
+- Side lying hip abduction: same position, heel leads the leg up to about 30-40 degrees in 1 s,
+  hold 1 s, 2 s down; hip never rolls back or hikes toward the ribs.
+- Hip hike: stand on the working leg on a step, other foot hanging off, both knees straight; let
+  the free hip drop a few inches, then lift it above level with the standing hip; no lean.
+- Side plank with top leg lift: on the forearm, bottom knee down (easier) or feet stacked
+  (harder), hips up in a straight line, lift the top leg 6-8 in for 2 s, lower.
+- Lateral step down: stand sideways on a 6-8 in step on the working leg, slowly lower the other
+  heel to tap the floor, knee tracks over the second toe, hips level, stand back up.
+- SINGLE LEG STANCE TEST: stand on one leg 30 s, hands on hips; pass = the other hip does not
+  drop and the trunk does not lean.
+- Single leg squat to a bench (test): stand on one leg in front of a bench, sit back until it is
+  touched, stand up; knee over the toes, hips level, no lean.
 
 ## LOWER BODY ON HOLD (added 15 Nov 2026)
+
+**Lifted 30 Nov 2026 by the doctor's clearance. RETURN TO LOADING above now rules lower body
+work. The upper body team lift and Saturday rules below still apply through Sun 13 Dec.**
 
 **This section overrides everything below, including the BUILD BLOCK.** Reported 15 Nov: a lower
 body problem on one side that stops him loading that leg. Details are kept out of this repo.
