@@ -57,8 +57,18 @@ A "no" means IMLCA is out and the doctor's plan rules.
   side within 10% of the other (LEG CURL TEST below); side lying hip abduction 15 on the affected
   side with the same control as the other; SINGLE LEG STANCE TEST passed on the affected leg;
   sitting 30 min fine.
+- **Result Thu 3 Dec:** passed the leg curl test, abduction control, single leg stance and sitting.
+  Single leg bridge 3 x 15 not yet. Fri 4 Dec repeats the Tue/Thu block with single leg bridge
+  4 sets on the affected side and 3 on the other, each stopped 2 reps short, heel 6-8 in from
+  the butt (closer if the back of the thigh cramps). Retest the single leg bridge Sat 5 Dec.
+- **If the Sat 5 Dec retest passes, the schedule shifts a day:** Sun 6 the Fri/Sun strength block;
+  Mon 7 the Sat jogging session plus the upper body team lift; Tue 8 the Fri/Sun block again plus
+  the Sun 6 test; Wed 9 the Mon 7 speed session plus the upper body team lift; Thu 10 the GO OR NO
+  GO; Fri 11 light (SPEED WARM-UP, 3 build-ups, FRIDAY ACTIVATION); Sat 12 and Sun 13 play. The
+  full speed practice day drops out. **If the retest fails, IMLCA is off** and the FULL PROGRAM
+  continues at test pace.
 
-**Fri 4 to Sun 6 Dec: longer positions and jogging**
+**Fri 4 to Sun 6 Dec: longer positions and jogging** (original dates; see the result above)
 - Fri and Sun: DB RDL 3 x 8, start above the knee and go deeper only if the next morning is fine;
   step up 3 x 8 each leg; split squat 3 x 8 each leg; band assisted Nordic 2 x 5; lateral step
   down 3 x 8 each leg; side lying hip abduction 3 x 12 each side with a 2.5 to 5 lb ankle weight
