@@ -67,6 +67,10 @@ A "no" means IMLCA is out and the doctor's plan rules.
   GO; Fri 11 light (SPEED WARM-UP, 3 build-ups, FRIDAY ACTIVATION); Sat 12 and Sun 13 play. The
   full speed practice day drops out. **If the retest fails, IMLCA is off** and the FULL PROGRAM
   continues at test pace.
+- **From Mon 7 Dec until the doctor rechecks him:** no sprinting or full speed running, and no
+  RDL, step up, split squat or Nordic. The Tue/Thu block continues where it is pain free, plus
+  the upper body lifts. The go or no go needs pain free sprints at 100%; the family decides on
+  IMLCA after the doctor's call.
 
 **Fri 4 to Sun 6 Dec: longer positions and jogging** (original dates; see the result above)
 - Fri and Sun: DB RDL 3 x 8, start above the knee and go deeper only if the next morning is fine;
