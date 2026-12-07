@@ -76,6 +76,11 @@ A "no" means IMLCA is out and the doctor's plan rules.
   Nordic until build-ups at 80% are pain free. The Tue/Thu block continues where it is pain free,
   plus the upper body lifts. Club practice: drills only, no live play. The doctor still hears
   about it at the next visit.
+- **Retest passed (reported 7 Dec).** Final days: Mon 7 holds, knee drive work, build-ups 60/70%,
+  shuffle into drop step and approach and breakdown at 70%, upper body team lift. Tue 8 build-ups
+  80%, then, if pain free, the Fri/Sun strength block. Wed 9 build-ups 90%, sprints 3 x 20 yd at
+  95%, shuffle into drop step and approach and breakdown at speed, the Sun 6 test items checked,
+  upper body team lift. Thu 10 GO OR NO GO. Fri 11 light. Sat 12 and Sun 13 play.
 
 **Fri 4 to Sun 6 Dec: longer positions and jogging** (original dates; see the result above)
 - Fri and Sun: DB RDL 3 x 8, start above the knee and go deeper only if the next morning is fine;
