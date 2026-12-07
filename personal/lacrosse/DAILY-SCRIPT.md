@@ -67,10 +67,15 @@ A "no" means IMLCA is out and the doctor's plan rules.
   GO; Fri 11 light (SPEED WARM-UP, 3 build-ups, FRIDAY ACTIVATION); Sat 12 and Sun 13 play. The
   full speed practice day drops out. **If the retest fails, IMLCA is off** and the FULL PROGRAM
   continues at test pace.
-- **From Mon 7 Dec until the doctor rechecks him:** no sprinting or full speed running, and no
-  RDL, step up, split squat or Nordic. The Tue/Thu block continues where it is pain free, plus
-  the upper body lifts. The go or no go needs pain free sprints at 100%; the family decides on
-  IMLCA after the doctor's call.
+- **From Mon 7 Dec:** no running faster than stays completely pain free. Build-ups 4 x 40 yd climb
+  one step a day, each only if the day before stayed pain free and the next morning is normal:
+  Mon 60/70%, Tue 80%, Wed 90% then sprints 3 x 20 yd at 95%, Thu the GO OR NO GO. Any pain:
+  hold that speed, and IMLCA is off. Daily, after the holds: standing knee drive hold 3 x 30 s
+  each side, banded knee drive 3 x 10 each side, seated knee lift 3 x 8 each side with a 3 s
+  hold, straight leg raise 3 x 12 each side (HOW TO below). No RDL, step up, split squat or
+  Nordic until build-ups at 80% are pain free. The Tue/Thu block continues where it is pain free,
+  plus the upper body lifts. Club practice: drills only, no live play. The doctor still hears
+  about it at the next visit.
 
 **Fri 4 to Sun 6 Dec: longer positions and jogging** (original dates; see the result above)
 - Fri and Sun: DB RDL 3 x 8, start above the knee and go deeper only if the next morning is fine;
@@ -188,6 +193,14 @@ side strength every 1 to 2 weeks.
   drop and the trunk does not lean.
 - Single leg squat to a bench (test): stand on one leg in front of a bench, sit back until it is
   touched, stand up; knee over the toes, hips level, no lean.
+- Standing knee drive hold: stand tall on one leg, hand on a wall, other knee up to hip height,
+  toes pulled up, hold; no leaning back.
+- Banded knee drive: mini band around both feet, stand tall, drive one knee to hip height fast,
+  lower slowly; no leaning back.
+- Seated knee lift: sit tall on the front of a chair, lift one knee 2-3 in off the seat without
+  leaning back, hold 3 s.
+- Straight leg raise: on the back, other knee bent, lift the straight leg to the height of the
+  bent knee, lower slowly; ankle weight once 3 x 12 is easy.
 
 ## LOWER BODY ON HOLD (added 15 Nov 2026)
 
