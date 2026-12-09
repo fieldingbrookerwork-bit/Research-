@@ -78,9 +78,11 @@ AUDIO_PCM = ["-c:a", "pcm_s16le", "-ar", str(SR), "-ac", "2"]
 TOP_KEYS = {"output", "title", "end", "clips", "fonts", "freeze", "max_seconds", "look", "mute"}
 LOOK_KEYS = {"sharpen", "contrast", "saturation"}
 CARD_KEYS = {"lines", "photo", "seconds"}
-CLIP_KEYS = {"src", "start", "end", "spot", "note", "zoom"}
+CLIP_KEYS = {"src", "start", "end", "spot", "note", "zoom", "follow"}
 SPOT_KEYS = {"x", "y", "r"}
 ZOOM_KEYS = {"x", "y", "f"}
+FOLLOW_KEYS = {"f", "path"}
+FOLLOW_SUPERSAMPLE = 2       # crop on a 2x upscale so the moving crop has half pixel steps
 
 
 class ReelError(Exception):
@@ -219,6 +221,28 @@ def map_spot(info, x, y):
     sw, sh, px, py = geometry(info)
     return (px + (x + 0.5) * sw / info["w"] - 0.5,
             py + (y + 0.5) * sh / info["h"] - 0.5)
+
+
+def path_at(path, t):
+    """Linear interpolation along [(t, x, y), ...]; holds the end points."""
+    if t <= path[0][0]:
+        return path[0][1], path[0][2]
+    for (t0, x0, y0), (t1, x1, y1) in zip(path, path[1:]):
+        if t <= t1:
+            u = (t - t0) / (t1 - t0)
+            return x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
+    return path[-1][1], path[-1][2]
+
+
+def follow_expr(path, idx, size, full, k):
+    """ffmpeg expression for the crop's left (idx 1) or top (idx 2) edge at time t,
+    centred on the path and clamped to the frame, in a frame scaled by k."""
+    pts = [(p[0], p[idx] * k) for p in path]
+    expr = f"{pts[-1][1]:.2f}"
+    for (t0, v0), (t1, v1) in reversed(list(zip(pts, pts[1:]))):
+        expr = f"if(lt(t,{t1:.3f}),{v0:.2f}+({v1 - v0:.2f})*(t-{t0:.3f})/{t1 - t0:.3f},{expr})"
+    expr = f"if(lt(t,{pts[0][0]:.3f}),{pts[0][1]:.2f},{expr})"
+    return f"clip({expr}-{size * k / 2:.1f},0,{(full - size) * k})"
 
 
 # ------------------------------------------------------------------ spec
@@ -399,6 +423,35 @@ def load_plan(spec_path):
             top = int(round(min(max(zy - ch / 2, 0), info["h"] - ch)))
             zoom = {"x": zx, "y": zy, "f": zf, "left": left, "top": top, "cw": cw, "ch": ch}
             minfo = dict(info, w=cw, h=ch)
+        follow = None
+        if c.get("follow") is not None:
+            fo = c["follow"]
+            unknown(fo, FOLLOW_KEYS, f"{where} follow")
+            try:
+                ff = float(fo.get("f", 1.0))
+                path = [(float(p[0]), float(p[1]), float(p[2])) for p in fo["path"]]
+            except (TypeError, KeyError, ValueError, IndexError):
+                errors.append(f'{where}: follow must look like '
+                              f'{{"f": 1.9, "path": [[0, 960, 540], [0.5, 990, 545]]}}')
+                continue
+            if not 1.0 <= ff <= 3.0:
+                errors.append(f"{where}: follow f must be between 1 and 3")
+                continue
+            if not path or any(b[0] <= a[0] for a, b in zip(path, path[1:])):
+                errors.append(f"{where}: follow path needs at least one point, times increasing "
+                              f"(seconds from the clip start)")
+                continue
+            if any(not (0 <= x < info["w"] and 0 <= y < info["h"]) for _, x, y in path):
+                errors.append(f"{where}: a follow point is outside the source frame")
+                continue
+            cw, ch = even(info["w"] / ff), even(info["h"] / ff)
+            x0, y0 = path_at(path, 0.0)
+            left = int(round(min(max(x0 - cw / 2, 0), info["w"] - cw)))
+            top = int(round(min(max(y0 - ch / 2, 0), info["h"] - ch)))
+            follow = {"f": ff, "path": path, "cw": cw, "ch": ch}
+            # the crop at the first frame: used to place the ring and by --grids
+            zoom = {"x": x0, "y": y0, "f": ff, "left": left, "top": top, "cw": cw, "ch": ch}
+            minfo = dict(info, w=cw, h=ch)
         spot = None
         if c.get("spot") is not None:
             s = c["spot"]
@@ -434,7 +487,8 @@ def load_plan(spec_path):
         if info["hdr"]:
             warnings.append(f"{where}: HDR source; tone-mapping it to SDR")
         segments.append({"kind": "clip", "name": f"clip {i}", "src": src, "start": start,
-                         "end": end, "clip_frames": frames, "spot": spot, "zoom": zoom, "look": look, "mute": mute,
+                         "end": end, "clip_frames": frames, "spot": spot, "zoom": zoom, "follow": follow,
+                         "look": look, "mute": mute,
                          "note": note.strip() if note and note.strip() else None,
                          "freeze_frames": freeze_frames if spot else 0,
                          "frames": frames + (freeze_frames if spot else 0)})
@@ -614,8 +668,16 @@ def clip_graph(seg, fonts, txtdir, key):
     n, total = seg["clip_frames"], seg["frames"]
     args, pre_v, pre_a = source_chain(info, seg["start"])
     zoom = seg.get("zoom")
+    follow = seg.get("follow")
     crop = []
-    if zoom:
+    if follow:
+        k = FOLLOW_SUPERSAMPLE
+        ex = follow_expr(follow["path"], 1, follow["cw"], info["w"], k)
+        ey = follow_expr(follow["path"], 2, follow["ch"], info["h"], k)
+        crop = [f"scale={info['w'] * k}:{info['h'] * k}:flags=bicubic",
+                f"crop={follow['cw'] * k}:{follow['ch'] * k}:x='{ex}':y='{ey}':exact=1"]
+        sw, sh, px, py = geometry(dict(info, w=follow["cw"], h=follow["ch"]))
+    elif zoom:
         crop = [f"crop={zoom['cw']}:{zoom['ch']}:{zoom['left']}:{zoom['top']}"]
         sw, sh, px, py = geometry(dict(info, w=zoom["cw"], h=zoom["ch"]))
     else:
@@ -697,7 +759,10 @@ def describe(seg):
     if seg["spot"]:
         s = seg["spot"]
         bits.append(f"spot ({s['x']:g},{s['y']:g})->({s['ox']:.0f},{s['oy']:.0f})")
-    if seg.get("zoom"):
+    if seg.get("follow"):
+        fo = seg["follow"]
+        bits.append(f"follow {fo['f']:g}x along {len(fo['path'])} points")
+    elif seg.get("zoom"):
         z = seg["zoom"]
         bits.append(f"zoom {z['f']:g}x at x {z['left']}-{z['left'] + z['cw']}, y {z['top']}-{z['top'] + z['ch']}")
     if seg["note"]:

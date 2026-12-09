@@ -66,6 +66,12 @@ Copy this into `reel.json` next to the film (relative paths are relative to the 
   Use it when he is small on the far side. The crop does not move, so pick a centre and a
   factor that keep him and the play inside it for the whole clip; `--grids` draws the zoom
   area as a green box. The spot must lie inside the zoom area. Above 1.5x the picture softens.
+- **follow** (optional): `{"f": 1.9, "path": [[0, 1450, 460], [0.3, 1440, 462], ...]}` is a
+  moving zoom. Each point is seconds from the clip start and the source pixel to centre on;
+  the crop glides between points (half pixel steps on a 2x upscale) and is pushed inward at
+  the edges. Feed it a smoothed track of the player, a point every 0.2 to 0.5 s; jumps in the
+  path show up as jerky camera moves. It replaces zoom for that clip, and the spot must lie
+  inside the crop at the first frame.
 - **look** (optional, top level): `{"sharpen": 0.7, "contrast": 1.04, "saturation": 1.12}` applies a
   light sharpen and color lift to every clip, which helps zoomed and overcast film. Keep it
   subtle; coaches distrust footage that looks processed.
