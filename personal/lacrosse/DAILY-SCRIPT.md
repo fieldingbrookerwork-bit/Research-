@@ -81,6 +81,14 @@ A "no" means IMLCA is out and the doctor's plan rules.
   80%, then, if pain free, the Fri/Sun strength block. Wed 9 build-ups 90%, sprints 3 x 20 yd at
   95%, shuffle into drop step and approach and breakdown at speed, the Sun 6 test items checked,
   upper body team lift. Thu 10 GO OR NO GO. Fri 11 light. Sat 12 and Sun 13 play.
+- **Load fix (Tue 8 Dec):** step ups and lateral step ups with a 35 lb dumbbell were too heavy
+  for the first loaded single leg session after weeks off. Through Sun 13 Dec all single leg
+  work is bodyweight only: step up on a 12 to 14 in box, lateral step DOWN (not up) on a 6 to 8
+  in step, every set stopped 2 reps short, nothing to failure. Strength cannot be built in the
+  days before IMLCA; freshness for Saturday can be lost. Wed 9 still checks the Sun 6 test items,
+  including lateral step down 8 on the affected leg with the knee over the toes and hips level.
+  After IMLCA, step ups restart at bodyweight and add 5 to 10 lb a week only while 3 x 8 leaves
+  2 reps in reserve on both legs.
 
 **Fri 4 to Sun 6 Dec: longer positions and jogging** (original dates; see the result above)
 - Fri and Sun: DB RDL 3 x 8, start above the knee and go deeper only if the next morning is fine;
