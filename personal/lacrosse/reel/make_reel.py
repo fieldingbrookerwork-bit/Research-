@@ -40,6 +40,7 @@ W, H, FPS = 1920, 1080, 30
 SR = 48000
 SPF = SR // FPS              # audio samples per video frame (1600)
 FREEZE_FRAMES = 45           # spotlight freeze: 1.5 s
+MASK_FADE_FRAMES = 6         # the ring and darkening fade out over this many frames after a freeze
 NOTE_SECONDS = 2.0           # note shows for the freeze plus this much playback
 RING_RADIUS = 70             # output pixels (1080p frame)
 RING_HALF_WIDTH = 5          # ring is 10 px wide
@@ -77,8 +78,8 @@ AUDIO_PCM = ["-c:a", "pcm_s16le", "-ar", str(SR), "-ac", "2"]
 
 TOP_KEYS = {"output", "title", "end", "clips", "fonts", "freeze", "max_seconds", "look", "mute"}
 LOOK_KEYS = {"sharpen", "contrast", "saturation"}
-CARD_KEYS = {"lines", "photo", "seconds"}
-CLIP_KEYS = {"src", "start", "end", "spot", "note", "zoom", "follow"}
+CARD_KEYS = {"lines", "photo", "seconds", "fade"}
+CLIP_KEYS = {"src", "start", "end", "spot", "note", "zoom", "follow", "freeze"}
 SPOT_KEYS = {"x", "y", "r"}
 ZOOM_KEYS = {"x", "y", "f"}
 FOLLOW_KEYS = {"f", "path"}
@@ -321,8 +322,12 @@ def load_plan(spec_path):
         if isinstance(seconds, bool) or not isinstance(seconds, (int, float)) or seconds <= 0:
             errors.append(f"{key}.seconds must be a positive number")
             seconds = default_seconds
+        do_fade = obj.get("fade", True)
+        if not isinstance(do_fade, bool):
+            errors.append(f'{key}.fade must be true or false')
+            do_fade = True
         segments.append({"kind": "card", "name": key, "lines": lines, "photo": photo,
-                         "frames": max(1, int(round(seconds * FPS))), "fade": fade})
+                         "frames": max(1, int(round(seconds * FPS))), "fade": fade if do_fade else None})
 
     freeze_frames = FREEZE_FRAMES
     if spec.get("freeze") is not None:
@@ -486,12 +491,19 @@ def load_plan(spec_path):
             continue
         if info["hdr"]:
             warnings.append(f"{where}: HDR source; tone-mapping it to SDR")
+        clip_freeze = freeze_frames
+        if c.get("freeze") is not None:
+            cf = c["freeze"]
+            if isinstance(cf, bool) or not isinstance(cf, (int, float)) or not 0 <= cf <= 5:
+                errors.append(f"{where}: freeze must be 0 to 5 seconds")
+                continue
+            clip_freeze = int(round(cf * FPS))
         segments.append({"kind": "clip", "name": f"clip {i}", "src": src, "start": start,
                          "end": end, "clip_frames": frames, "spot": spot, "zoom": zoom, "follow": follow,
                          "look": look, "mute": mute,
                          "note": note.strip() if note and note.strip() else None,
-                         "freeze_frames": freeze_frames if spot else 0,
-                         "frames": frames + (freeze_frames if spot else 0)})
+                         "freeze_frames": clip_freeze if spot else 0,
+                         "frames": frames + (clip_freeze if spot else 0)})
     card("end", 4, "out")
     if max_seconds is not None:
         total = sum(sg["frames"] for sg in segments) / FPS
@@ -592,7 +604,7 @@ def card_graph(seg, fonts, txtdir, key, has_photo):
                   f"x={cx}-text_w/2:y={int(round(top + base))}")
     if seg["fade"] == "in":
         vf.append("fade=t=in:st=0:d=0.5")
-    else:
+    elif seg["fade"] == "out":
         vf.append(f"fade=t=out:st={max(0.0, n / FPS - 0.75):.3f}:d=0.75")
     vf.append("scale=out_color_matrix=bt709:out_range=tv,format=yuv420p")
 
@@ -646,7 +658,7 @@ def spot_mask(spot):
         return f"'{common};if(gt(ld(6),0.002),ld(4)*{c}/ld(6),0)'"
 
     r_, g_, b_ = ACCENT_RGB
-    return (f"color=c=black@0:s={W}x{H}:r=1:d=1,format=gbrap,"
+    return (f"color=c=black@0:s={W}x{H}:r={FPS}:d={1.0 / FPS:.6f},format=gbrap,"
             f"geq=r={chan(r_)}:g={chan(g_)}:b={chan(b_)}:a='{common};255*ld(6)',"
             f"scale=out_color_matrix=bt709:out_range=tv,format=yuva420p")
 
@@ -692,9 +704,13 @@ def clip_graph(seg, fonts, txtdir, key):
         v.append(f"tpad=start={freeze}:start_mode=clone")
     g = [f"[0:{info['vindex']}]" + ",".join(v) + "[v0]"]
     last = "v0"
-    if seg["spot"]:
-        g.append(spot_mask(seg["spot"]) + "[mask]")
-        g.append(f"[v0][mask]overlay=x=0:y=0:enable='lt(n,{freeze})':format=yuv420[v1]")
+    if seg["spot"] and freeze:
+        # Hold the ring for the freeze, then fade it (and the darkening) out over
+        # MASK_FADE_FRAMES so the switch back to live play is not a one-frame jump.
+        hold = freeze + MASK_FADE_FRAMES
+        g.append(spot_mask(seg["spot"]) + f",loop=loop={hold - 1}:size=1:start=0,setpts=N/({FPS}*TB),"
+                 f"fade=t=out:st={freeze / FPS:.4f}:d={MASK_FADE_FRAMES / FPS:.4f}:alpha=1[mask]")
+        g.append(f"[v0][mask]overlay=x=0:y=0:eof_action=pass:repeatlast=0:format=yuv420[v1]")
         last = "v1"
     if seg["note"]:
         tf = write_text(os.path.join(txtdir, f"{key}_note.txt"), seg["note"])

@@ -79,6 +79,12 @@ Copy this into `reel.json` next to the film (relative paths are relative to the 
   watch muted, and crowd audio can carry things you do not want in a recruiting video.
 - **freeze** (optional, top level): seconds of spotlight freeze per clip, 0 to 5 (default 1.5).
   `"freeze": 1.0` saves half a second a clip in a short reel.
+- **freeze** (optional, per clip): overrides the top level freeze for that clip, 0 to 5 s. Use about 0.4 s for a
+  second ring in the middle of a play (split the clip at that moment and give the second part its own spot). After
+  every freeze the ring and darkening fade out over 6 frames instead of switching off in one frame.
+- **fade** (optional, on the title or end card): `false` holds the card at full brightness from the first to the last
+  frame. Use it on the end card so a player that stops on the last frame shows the contact details, and on the title
+  card so the thumbnail is not black.
 - **max_seconds** (optional, top level): a hard cap on the whole reel, cards and freezes
   included. A spec that would run longer is rejected before anything is encoded, with the
   planned length, so `"max_seconds": 120` guarantees a reel of 2 minutes or less.
