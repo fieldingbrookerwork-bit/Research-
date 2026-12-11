@@ -697,9 +697,16 @@ def clip_graph(seg, fonts, txtdir, key):
     freeze = seg["freeze_frames"] if seg["spot"] else 0
     # tpad: if the source ends a hair early, hold its last frame so every
     # segment has exactly the planned frame count (keeps the joins CFR).
-    v = pre_v + [f"fps={FPS}:start_time=0", "tpad=stop=-1:stop_mode=clone", f"trim=end_frame={n}",
-                 *crop, f"scale={sw}:{sh}:flags=lanczos:out_color_matrix=bt709:out_range=tv", *look_filters(seg), "setsar=1",
-                 f"pad={W}:{H}:{px}:{py}:color=black", "format=yuv420p"]
+    retime = [f"fps={FPS}:start_time=0", "tpad=stop=-1:stop_mode=clone", f"trim=end_frame={n}"]
+    if follow:
+        # Crop at the source frame rate, then convert to FPS. Converting first
+        # (e.g. 25 -> 30 fps duplicates every 5th frame) moved the crop on the
+        # duplicated frames while the picture stood still: a background judder.
+        pre = crop + retime
+    else:
+        pre = retime + crop
+    v = pre_v + pre + [f"scale={sw}:{sh}:flags=lanczos:out_color_matrix=bt709:out_range=tv", *look_filters(seg), "setsar=1",
+                       f"pad={W}:{H}:{px}:{py}:color=black", "format=yuv420p"]
     if freeze:
         v.append(f"tpad=start={freeze}:start_mode=clone")
     g = [f"[0:{info['vindex']}]" + ",".join(v) + "[v0]"]
