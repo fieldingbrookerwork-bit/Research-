@@ -37,6 +37,7 @@ START_HERE = [
     "Tell your school athletic trainer. Give them the doctor's note and this plan.",
     "Your doctor's and therapist's instructions replace what is written here. Where this plan is stricter than they are, stay with the plan and show it to them.",
     "If the doctor finds a growth plate or bone problem, every leg page here stops. Only the upper body, food and sleep pages carry on, and only as the doctor allows.",
+    "No club practice, box practice, games or tournaments until the practice ladder in Phase 3 says so. Tell your club coaches this week. You can go and watch. Stand, or sit on a high seat.",
     "If tryouts or the first school practice come before you pass the Phase 3 gate, you don't run in them. Hand the coach the doctor's note and ask to be looked at later.",
     "No testing the hip yourself. The only hip tests are the Sunday check and what the doctor or therapist does.",
 ]
@@ -191,8 +192,12 @@ ARMS_ACCESSORY = [
 
 UPPER_MOBILITY = [
     ("doorway_pec", "2 x 30 s each side", "", "", ""),
-    ("lat_stretch", "2 x 30 s each side", "", "", ""),
+    ("lat_stretch", "2 x 30 s each side", "", "Seated", ""),
+    ("cross_body", "30 s each side", "", "", ""),
     ("tspine_roller", "5 reps at 3 or 4 spots", "", "", ""),
+    ("foam_roll", "60 s each area", "", "Before Gate 0: upper back and lats only", ""),
+    ("forearm_stretch", "30 s each way, each arm", "", "", ""),
+    ("neck_stretch", "30 s each side", "", "", ""),
     ("calf_wall", "2 x 30 s each side", "", "", "leg"),
 ]
 
@@ -221,8 +226,9 @@ DAILY = {
     ],
 }
 
-COACH_SCRIPT = ("Say this to your strength coach: I'm on hip restrictions until my doctor clears me. Can I do the upper body as written "
-                "and swap squats, deadlifts and lunges for leg machines? I skip the team warm-up, the running and the ab finisher until I am cleared.")
+COACH_SCRIPT = ("Say this to your strength coach: I'm on hip restrictions until my doctor clears me. Until I have seen the doctor I am doing "
+                "upper body only. After that, can I swap squats, deadlifts and lunges for leg machines? I skip the team warm-up, the running "
+                "and the ab finisher until I am cleared.")
 
 # ------------------------------------------------------------------ phases
 PHASES = [
@@ -276,7 +282,7 @@ PHASES = [
                 ],
                 "notes": [
                     "No pressing today. Your chest and shoulders rest between Monday's bench and Wednesday's incline.",
-                    "No club practice until the hip is cleared. If the team wants you there, go and stand. Don't sit on a low bench for long.",
+                    "No club or box practice until the practice ladder says so. If the team wants you there, go and stand. Don't sit on a low bench for long.",
                 ],
             },
             "wed": {
@@ -306,7 +312,7 @@ PHASES = [
             "thu": {
                 "title": "Engine, arms and core",
                 "load": "CONDITIONING",
-                "when": "After school, about 65 min",
+                "when": "After school, about 70 min",
                 "morning": "Weigh in.",
                 "blocks": [
                     (HIP_BLOCK_NAME, "", HIP_BLOCK),
@@ -315,7 +321,7 @@ PHASES = [
                         ("side_plank", "3 x 30 to 40 s each side", "30 s", "Before Gate 0: good side down only", ""),
                         ("front_plank", "3 x 40 s", "30 s", "", ""),
                     ]),
-                    ("Upper body mobility, 10 min", "", UPPER_MOBILITY),
+                    ("Upper body mobility, about 15 min", "", UPPER_MOBILITY),
                     ("Evening", "", [("wall_ball", "15 min", "", "", ""), ("film", "20 min", "", "", "")]),
                 ],
                 "notes": [],
@@ -704,7 +710,7 @@ LIGHT_WEEKS = {
             "Saturday: bench 5-rep test and chin-up max.",
             "Team lifts: your top set of 5 on the trap bar and box squat is last week's weight plus one jump, with 3 reps left. No leg maxing.",
             "Body scan (DXA) this week, same machine as the January one.",
-            "Field tests come at the end of Phase 3, not on this date. If you have finished Phase 3: jump, broad jump and hop tests on Monday, then 10 yard sprint, 5-10-5 and 3-cone on Thursday.",
+            "Field tests come at the end of Phase 3, not on this date. If you have finished Phase 3: countermovement jump, broad jump and hop tests on Monday, then 10 yard sprint, 5-10-5 and 3-cone on Thursday.",
         ],
     },
 }

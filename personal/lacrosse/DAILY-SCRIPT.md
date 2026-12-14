@@ -38,6 +38,12 @@ that also holds his log: https://claude.ai/artifact/VMDK5h9vWL6NAWa77dxgXa
 - Doctor appointment: not yet given. Trip dates: not yet given. First high school practice or
   tryout: not yet given. Gym equipment (arm bike, lying leg curl, leg extension, trap bar, sled,
   pool): not yet confirmed.
+- Club: the winter box program has practices on Mon 14 and Thu 17 Dec and a tournament coming
+  (seen in his inbox 13 Dec). He takes no part in club practice, box practice, games or
+  tournaments until the practice ladder in Phase 3 says so. He tells the club coach himself;
+  no email to a coach is ever sent from here. Until he confirms he has told the coach, the
+  morning email on a practice day carries one line: "No box practice tonight. Tell your club
+  coach you are out until a doctor clears you."
 
 **Gate 0 comes first, and it is strict.** He is still growing fast (GROWTH SPURT below), so a
 growth plate or bone problem has to be ruled out before the leg is loaded. Gate 0 is passed only

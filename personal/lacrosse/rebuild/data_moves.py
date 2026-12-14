@@ -694,11 +694,12 @@ M("doorway_pec", "Doorway chest stretch", "stretch", [
     "Hold 30 seconds, twice each side.",
 ], feel="Chest and front of the shoulder.", fix="Pinch at the front of the shoulder: lower the elbow.")
 
-M("lat_stretch", "Standing lat stretch", "stretch", [
-    "Hold a post or rack overhead with one hand.",
-    "Lean your hips away from it until you feel the stretch down your side.",
+M("lat_stretch", "Seated lat stretch", "stretch", [
+    "Sit tall on a bench with your feet flat and your hips higher than your knees.",
+    "Reach one arm straight overhead and hold that wrist with the other hand.",
+    "Lean away from the raised arm until you feel the stretch down your side. Keep both sides of your butt on the bench.",
     "Hold 30 seconds, twice each side.",
-], feel="Side of the back, under the arm.", fix="Felt in the hip: lean less.")
+], feel="Side of the back, under the arm.", fix="Felt in the hip or lower back: lean less. Don't do this one standing with your hips pushed out to the side. That is an outer thigh stretch, and those are on hold.")
 
 M("tspine_roller", "Upper back on a foam roller", "stretch", [
     "Lie with the roller under your upper back, hands behind your head, hips on the floor.",
@@ -733,9 +734,11 @@ M("prone_lie", "Lying on your stomach", "stretch", [
 ], feel="Relaxed.", fix="Pinches: put a pillow under your hips.")
 
 M("foam_roll", "Foam rolling, allowed areas", "stretch", [
-    "Upper back, lats, hamstrings and calves: 60 seconds each, slow.",
-    "Quads: only the middle of the thigh. Stay out of the hip crease.",
-    "Not the side or front of the affected hip.",
+    "Before Gate 0: upper back and lats only, 60 seconds each, slow.",
+    "After Gate 0, add hamstrings and calves, 60 seconds each.",
+    "Quads, after Gate 0: only the middle of the thigh. Stay out of the hip crease.",
+    "Never the side or front of the affected hip.",
+    "Lats: lie on your side with the roller under your armpit and the bottom arm reaching overhead. Roll a few inches toward your ribs and back. Good side down only before Gate 0.",
 ], feel="Pressure, not pain.", fix="Sharp or bruised feeling: lighter pressure.")
 
 # ---------------------------------------------------------------- warm-ups
