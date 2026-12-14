@@ -14,6 +14,153 @@ any day.
 
 ---
 
+## WINTER REBUILD (added 14 Dec 2026)
+
+**This section overrides everything below it from Mon 14 Dec 2026 to Sun 28 Feb 2027,** including
+RETURN TO LOADING, LOWER BODY ON HOLD, the BUILD BLOCK, THE WEEK and the WINTER BLOCK. Reported
+12 to 13 Dec: the affected side flared during the IMLCA games on Sat 12 Dec and he stopped
+playing. No doctor has examined it since the flare. Weight reported 13 Dec: 232 lb. Details stay
+out of this repo.
+
+**The full plan is `personal/lacrosse/WINTER-REBUILD.md`**: every session for three phases, a
+how-to for every move, the gates, tests, food, supplements, recovery and trip rules. It is
+generated from `personal/lacrosse/rebuild/` (`python3 build_md.py`; edit the data files, never the
+output; `python3 build_page.py <out.html>` builds the page). Two independent reviews (safety, and
+food and supplement evidence) were folded in on 14 Dec. He reads the same plan as a private page
+that also holds his log: https://claude.ai/artifact/VMDK5h9vWL6NAWa77dxgXa
+
+**State. Update these lines whenever he reports.**
+- Phase: 1 (protect and build).
+- Gate 0: NOT passed. No doctor's exam since the flare.
+- Pain limit: 0 to 1 out of 10 (no doctor's number yet).
+- Food line: 3,500 (the doctor has not agreed to a cut).
+- Running ladder step: not started. Phase 2 week: not started. Phase 3 week: not started.
+- Doctor appointment: not yet given. Trip dates: not yet given. First high school practice or
+  tryout: not yet given. Gym equipment (arm bike, lying leg curl, leg extension, trap bar, sled,
+  pool): not yet confirmed.
+
+**Gate 0 comes first, and it is strict.** He is still growing fast (GROWTH SPURT below), so a
+growth plate or bone problem has to be ruled out before the leg is loaded. Gate 0 is passed only
+when all of these are true: a sports medicine or orthopedic doctor has examined him, an X-ray has
+been read, the doctor has said yes to the Phase 1 leg list in the plan, and no MRI is waiting to
+be read. Until the state line says Gate 0 is passed:
+- No leg work of any kind: no daily hip block, no Sunday hip check, no leg machines, no hip
+  thrust, bridges or calf raises, no walks for exercise, no running, jumping, PE class or team
+  warm-up. He walks only what the day needs.
+- Upper body lifts only: lying, seated, hanging or chest supported. Light arm work standing is
+  fine. Nothing heavy standing, so no landmine press and no suitcase hold. Bench with feet flat
+  and no leg push.
+- Core: front plank and Pallof press; side plank with the good side down only.
+- Wall ball 15 min with quiet feet and no hard passes. Arm bike. Film.
+- Every morning email carries, right after the header line: "GATE 0: no leg work until a doctor
+  has examined the hip, read an X-ray and said yes." While no appointment date is known, add:
+  "Book a sports medicine or orthopedic visit today. Orthopedic urgent care takes walk-ins. Go
+  with a parent." Once a date is known: "Doctor visit <date>. Until then the leg rests."
+- Never tell him to run, jump, squat, ride, stretch or test the hip before the state lines say
+  the gate for it is passed. The Sun 13 Dec emails told him to keep the daily holds and the
+  pain-free leg machines; that is withdrawn.
+- If he reports anything on the plan's same-day list (can't bear weight, a new limp, pain at rest
+  or at night, a pop with sharp pain, the leg turning out, the hip locking or giving way, new
+  thigh or knee pain on that side, fever, numbness, testicle or sudden groin pain with nausea),
+  the reply says one thing first: orthopedic urgent care or the emergency room today, with a
+  parent, and don't walk on it.
+
+**Phases.** A phase changes only when he reports that its gate in WINTER-REBUILD.md is passed. The
+calendar there gives the earliest dates, not promises.
+- **Phase 1, weeks 14 and 15, and for as long as the Phase 2 gate is not passed.** Mon team lift
+  with swaps; Tue pull and arms plus the arm bike; Wed team lift with swaps; Thu arm bike
+  intervals, arms and core; Fri hip-safe legs, power and arm bike (it replaces team conditioning);
+  Sat upper heavy; Sun off. Before Gate 0 every item the plan marks "After Gate 0" is left out:
+  Monday is the three warm-up moves, bench, chest-supported row and the core swap; Wednesday is
+  the warm-up moves, incline, chest-supported row, seated shoulder press, lateral raise and the
+  core swap; Friday is the arm bike and stick work only; Saturday uses the seated dumbbell
+  shoulder press in place of the landmine press; Sunday is the weigh-in and measurements only. No
+  team warm-up, running, jumping, change of direction, club practice, team conditioning, squat,
+  deadlift, lunge, Nordic or Copenhagen anywhere in Phase 1.
+- **Weeks 16 (28 Dec to 3 Jan), 20 (25 to 31 Jan) and 24 (22 to 28 Feb)** are light or test
+  weeks: use the plan's "Light weeks" section.
+- **Phase 2, not before Mon 4 Jan,** and only when all six gate items are true. It is staged:
+  week 1 lifts only; week 2 adds the running ladder (Tue and Sat) and the sled; week 3 on adds a
+  third run day and the Nordic and Copenhagen on Saturday. Track the Phase 2 week and the running
+  ladder step on the state lines.
+- **Phase 3, mid February at the earliest,** and only when all five gate items are true. Week 1
+  is a half week, week 2 three quarters, week 3 as written.
+- **Honest timeline, best case, and only if the doctor finds a soft tissue problem:** first jog
+  mid January, sprints early February, cutting mid February, full practice mid March, first game
+  late March. A joint, bone or growth plate problem is slower and the doctor sets it. Earlier
+  messages that promised a 265 squat by late February, or full speed for the start of the season,
+  are withdrawn. The honest best case for the squat is a box squat for 4 x 5 at 100 to 150 lb.
+- **Snowboarding trip, about two weeks into the block:** the default is that he does not ride.
+  He rides only if the doctor who examined him has named the problem, every scan ordered has been
+  read, the doctor has said yes to riding on those dates, and the Phase 2 gate is passed.
+
+**Emails in this block.** Keep the routine format (subject, first line, word caps, plain text, the
+one line reply in chat) and take the content from WINTER-REBUILD.md for the phase on the state
+line. The fall program (jumps, sled, flying sprints, team conditioning, club practice, pause
+squat) is retired for this block and never appears.
+- **Load label** (subject and first line). Before Gate 0: Mon UPPER, Tue UPPER PULL, Wed UPPER,
+  Thu CONDITIONING, Fri CONDITIONING, Sat UPPER STRENGTH, Sun OFF. After Gate 0: the plan's
+  labels.
+- **Morning email,** 300 word cap. Line 1: weekday, date, "Week N", the load label. Then, in
+  order: the Gate 0 line while it applies; "Morning:" with the weigh-in (waist on Mondays; waist
+  and both thighs on Sundays); before Gate 0 the line "Rest the leg: no hip block, no running,
+  jumping, PE or team warm-up"; after Gate 0 "Daily hip block, about 15 min" (its six doses
+  listed on Mondays only) and the week's walking time; the day's gym block in order with dose
+  and rest; wall ball 15 min; the LOG line; the BENCH line on bench days; the FOOD line; the
+  page link. On team lift days write each swap as "X instead of Y" and include "Skip the team
+  warm-up: band pull-aparts 2 x 15, push-ups 2 x 10, scap pull-ups x 8." The first team lift
+  email of the block also carries the coach script from the plan.
+- **Afternoon email,** under 130 words: that day's session as a bare numbered list, only the
+  items he is cleared for. Monday and Wednesday: wall ball, then that night's team lift list.
+  Tuesday: the pull and arms list, not club practice. Friday: the Friday list, not team
+  conditioning. Sunday before Gate 0: "Off. Rest the leg. Weigh-in and measurements. Nine hours
+  of sleep." Sunday after Gate 0: "Off. Hip block, this week's walk, the Sunday hip check, nine
+  hours of sleep."
+- **Lift loads.** Read the log first (below). Week 14 finds the start: bench 4 x 6 starts at 150
+  and adds 10 lb a set, incline 3 x 8 starts at 120 and adds 10 lb a set; stop adding at the
+  first set that slows; no extra sets. The heaviest set that stayed fast is the start weight.
+  Saturday's paused bench 4 x 4 starts at Monday's start weight. From week 15: +5 lb if the last
+  set left 1 to 3 reps and moved fast; slow = same weight; grind or miss = drop 10%. A lift with
+  no logged sets repeats its weight, with the line "log today's sets on the plan page".
+- **LOG line** (replaces the LADDER line): "LOG: every set on the plan page. No log, no
+  increase. Stop every set 1 to 3 reps short."
+- **FOOD line.** While the state line says 3,500: "FOOD: about 3,500 cal, 220 g protein, ~440 g
+  carbs, ~95 g fat. Hold your weight until the doctor agrees to a cut. Creatine 5 g." After the
+  doctor agrees, Phase 1 and rest days: "FOOD: 3,250 cal, 220 g protein, ~380 g carbs, ~95 g fat
+  while you are not running. Creatine 5 g." Phase 2 training days: 3,550 with ~445 g carbs and
+  ~100 g fat. Phase 3 training days: 3,700 with ~470 g carbs and ~105 g fat. If the doctor finds
+  a bone or growth plate problem, or he needs surgery or crutches, it stays 3,500. This replaces
+  the 3,800 and 4,200 lines below. The cut rules (too slow, too fast, the warning signs) are in
+  the plan's Food section.
+- **Supplements.** No supplement lines beyond "Creatine 5 g". The plan's list goes to his
+  parents and doctor first.
+- **If he reports the hip is worse in the morning:** the next email drops the newest thing he
+  added and all loaded leg work for 2 to 3 days and says so in one line. Worse two mornings in a
+  row, or three in one week: tell him to call the doctor.
+- **The doctor's and therapist's instructions replace the plan.** When he reports them, update
+  the state lines and the plan data, rebuild, and say what changed.
+
+**The log.** He logs weight, waist, the morning hip number, sleep, the daily scorecard, lifts and
+the Sunday check on the plan page. Before writing a morning email, read it with the ArtifactData
+tool on the page URL above: `list` the collections `days`, `lifts` and `checks`, and `get`
+`state/plan` (the phase he has selected and whether he ticked Gate 0). What is stored there is
+his report: update the state lines above when it changes, and keep going if the read fails. A
+ticked Gate 0 box with no doctor's visit reported in chat is a question to ask him, not a pass.
+Health numbers from the log stay out of this repo; lift weights may be copied into the table
+below.
+
+**Lift log for this block.** Weight, reps per set, reps left on the last set.
+
+| Week | Bench 4x6 | Incline 3x8 | Sat paused bench 4x4 | Chin-ups | Notes |
+|---|---|---|---|---|---|
+| 14 | find the start from 150 | find the start from 120 | Monday's start weight | bodyweight 4 x 6 to 8 | Before Gate 0: upper body only |
+
+**Still needed from him:** the doctor appointment date and result, and whether an MRI is ordered;
+the trip dates and place; the first high school practice or tryout day; the gym's equipment; his
+current working weights on bench, incline and chin-ups.
+
+---
+
 ## RETURN TO LOADING: IMLCA SCHEDULE (added 30 Nov 2026)
 
 **Clearance reported 30 Nov 2026: a medical doctor examined him and cleared exercise. This
