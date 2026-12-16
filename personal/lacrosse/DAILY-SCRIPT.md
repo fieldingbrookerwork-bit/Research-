@@ -19,8 +19,7 @@ any day.
 **This section overrides everything below it from Mon 14 Dec 2026 to Sun 28 Feb 2027,** including
 RETURN TO LOADING, LOWER BODY ON HOLD, the BUILD BLOCK, THE WEEK and the WINTER BLOCK. Reported
 12 to 13 Dec: the affected side flared during the IMLCA games on Sat 12 Dec and he stopped
-playing. No doctor has examined it since the flare. Weight reported 13 Dec: 232 lb. Details stay
-out of this repo.
+playing. Weight reported 13 Dec: 232 lb. Details stay out of this repo.
 
 **The full plan is `personal/lacrosse/WINTER-REBUILD.md`**: every session for three phases, a
 how-to for every move, the gates, tests, food, supplements, recovery and trip rules. It is
@@ -31,13 +30,17 @@ that also holds his log: https://claude.ai/artifact/VMDK5h9vWL6NAWa77dxgXa
 
 **State. Update these lines whenever he reports.**
 - Phase: 1 (protect and build).
-- Gate 0: NOT passed. No doctor's exam since the flare.
+- Gate 0: NOT passed. The live status of the gate (what is done, what is still open, any staged
+  start, and the exact lines the morning email carries for it) is kept off this repo, in the
+  document `coach` of the collection `state` in the plan page's database. Read it with
+  ArtifactData before every email; where it differs from this file, it wins. If the read fails,
+  treat Gate 0 as not passed and write no leg work.
 - Pain limit: 0 to 1 out of 10 (no doctor's number yet).
 - Food line: 3,500 (the doctor has not agreed to a cut).
 - Running ladder step: not started. Phase 2 week: not started. Phase 3 week: not started.
-- Doctor appointment: not yet given. Trip dates: not yet given. First high school practice or
-  tryout: not yet given. Gym equipment (arm bike, lying leg curl, leg extension, trap bar, sled,
-  pool): not yet confirmed.
+- Appointments: in `state/coach` on the plan page. Trip dates: not yet given. First high school
+  practice or tryout: not yet given. Gym equipment (arm bike, lying leg curl, leg extension, trap
+  bar, sled, pool): not yet confirmed.
 - Club: the winter box program has practices on Mon 14 and Thu 17 Dec and a tournament coming
   (seen in his inbox 13 Dec). He takes no part in club practice, box practice, games or
   tournaments until the practice ladder in Phase 3 says so. He tells the club coach himself;
@@ -148,8 +151,9 @@ squat) is retired for this block and never appears.
 
 **The log.** He logs weight, waist, the morning hip number, sleep, the daily scorecard, lifts and
 the Sunday check on the plan page. Before writing a morning email, read it with the ArtifactData
-tool on the page URL above: `list` the collections `days`, `lifts` and `checks`, and `get`
-`state/plan` (the phase he has selected and whether he ticked Gate 0). What is stored there is
+tool on the page URL above: `list` the collections `days`, `lifts` and `checks`, `get`
+`state/plan` (the phase he has selected and whether he ticked Gate 0) and `get` `state/coach`
+(the live gate status, written from his reports in chat). What is stored there is
 his report: update the state lines above when it changes, and keep going if the read fails. A
 ticked Gate 0 box with no doctor's visit reported in chat is a question to ask him, not a pass.
 Health numbers from the log stay out of this repo; lift weights may be copied into the table
@@ -161,9 +165,9 @@ below.
 |---|---|---|---|---|---|
 | 14 | find the start from 150 | find the start from 120 | Monday's start weight | bodyweight 4 x 6 to 8 | Before Gate 0: upper body only |
 
-**Still needed from him:** the doctor appointment date and result, and whether an MRI is ordered;
-the trip dates and place; the first high school practice or tryout day; the gym's equipment; his
-current working weights on bench, incline and chin-ups.
+**Still needed from him:** whatever `state/coach` lists as open; the trip dates and place; the
+first high school practice or tryout day; the gym's equipment; his current working weights on
+bench, incline and chin-ups.
 
 ---
 
